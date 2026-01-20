@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4: Research Design & Positionality | EDL 599</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #4a1c6b; --royal-purple: #6b2d8b; --soft-purple: #8b5aa8;
+            --lavender: #b794c7; --gold: #c9a227; --light-gold: #e6c85a;
+            --cream: #faf8f5; --warm-white: #fffef9; --text-dark: #2d2438;
+            --text-muted: #5a4d66; --border-light: rgba(74, 28, 107, 0.12);
+            --success-green: #2d8b4e; --info-blue: #2d6b8b;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Source Serif 4', 'Times New Roman', Georgia, serif; font-size: 17px; line-height: 1.7; color: var(--text-dark); background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%); margin: 0; padding: 0; min-height: 100vh; }
+        .skip-link { position: absolute; top: -50px; left: 0; background: var(--deep-purple); color: white; padding: 12px 24px; z-index: 1000; text-decoration: none; font-weight: 600; border-radius: 0 0 8px 0; transition: top 0.3s ease; }
+        .skip-link:focus { top: 0; outline: 3px solid var(--gold); outline-offset: 2px; }
+        header { background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 100%); color: white; padding: 3rem 2rem 2rem; position: relative; overflow: hidden; }
+        header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
+        .header-content { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+        .week-badge { display: inline-block; background: var(--gold); color: var(--deep-purple); padding: 0.3rem 1rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 20px; margin-bottom: 1rem; }
+        .module-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 4.5vw, 2.5rem); font-weight: 700; margin: 0.5rem 0; line-height: 1.2; }
+        .module-subtitle { font-size: 1.15rem; opacity: 0.9; margin-top: 0.5rem; }
+        .epigraph { font-style: italic; font-size: 1.15rem; opacity: 0.95; margin: 1.5rem 0 0.5rem; padding-left: 1.5rem; border-left: 3px solid var(--gold); }
+        .epigraph-source { font-size: 0.95rem; opacity: 0.8; margin-left: 1.5rem; }
+        .module-nav { background: white; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-container { max-width: 900px; margin: 0 auto; padding: 0 1rem; display: flex; overflow-x: auto; }
+        .nav-link { display: block; padding: 1rem 1.25rem; color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.2s ease; }
+        .nav-link:hover { color: var(--deep-purple); background: var(--cream); }
+        .nav-link.active { color: var(--deep-purple); border-bottom-color: var(--gold); }
+        main { max-width: 900px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+        section { background: white; border-radius: 12px; padding: 2rem 2.5rem; margin-bottom: 2rem; box-shadow: 0 2px 20px rgba(74, 28, 107, 0.06); border: 1px solid var(--border-light); }
+        h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; color: var(--deep-purple); margin: 0 0 1.25rem 0; padding-bottom: 0.75rem; border-bottom: 2px solid var(--gold); display: flex; align-items: center; gap: 0.75rem; }
+        h2 .icon { font-size: 1.4rem; }
+        h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; color: var(--royal-purple); margin: 1.75rem 0 0.75rem 0; }
+        h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; color: var(--text-dark); margin: 1.25rem 0 0.5rem 0; }
+        p { margin: 0 0 1rem 0; }
+        .note-box { background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%); border: 1px solid var(--gold); border-left: 4px solid var(--gold); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .note-box .note-title { font-weight: 600; color: var(--deep-purple); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .note-box p { margin: 0; font-size: 0.95rem; }
+        .critical-box { background: linear-gradient(135deg, #f5e6f5 0%, #efe0ef 100%); border: 1px solid var(--lavender); border-left: 4px solid var(--royal-purple); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .critical-box .critical-title { font-weight: 600; color: var(--deep-purple); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .reading-item { padding: 1rem; border-left: 3px solid var(--lavender); margin: 1rem 0; background: var(--cream); border-radius: 0 8px 8px 0; }
+        .reading-item.critical { border-left-color: var(--royal-purple); background: linear-gradient(135deg, #f5e6f5 0%, #faf5fa 100%); }
+        .reading-title { font-weight: 600; color: var(--text-dark); }
+        .reading-source { font-style: italic; color: var(--text-muted); font-size: 0.9rem; }
+        .reading-pages { color: var(--text-muted); font-size: 0.9rem; }
+        .reading-focus { background: white; padding: 0.5rem 0.75rem; border-radius: 4px; font-size: 0.9rem; margin-top: 0.5rem; display: inline-block; }
+        .design-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .design-card { background: white; border: 2px solid var(--border-light); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .design-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(74, 28, 107, 0.12); }
+        .design-card h4 { color: var(--deep-purple); margin: 0 0 0.75rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .design-card p { font-size: 0.95rem; margin-bottom: 0.75rem; }
+        .design-card .questions { background: var(--cream); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.9rem; font-style: italic; }
+        .positionality-visual { background: var(--cream); border-radius: 12px; padding: 2rem; margin: 1.5rem 0; text-align: center; }
+        .layer-container { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .layer { padding: 1rem 2rem; border-radius: 25px; font-weight: 600; transition: transform 0.2s ease; }
+        .layer:hover { transform: scale(1.05); }
+        .layer-1 { background: var(--deep-purple); color: white; width: 90%; }
+        .layer-2 { background: var(--royal-purple); color: white; width: 75%; }
+        .layer-3 { background: var(--soft-purple); color: white; width: 60%; }
+        .layer-4 { background: var(--gold); color: var(--deep-purple); width: 45%; }
+        .activity-card { background: white; border: 2px solid var(--border-light); border-radius: 12px; margin-bottom: 2rem; overflow: hidden; }
+        .activity-header { background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 100%); color: white; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .activity-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 600; margin: 0; }
+        .activity-meta { display: flex; gap: 1rem; align-items: center; }
+        .badge { display: inline-block; padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .badge-required { background: var(--gold); color: var(--deep-purple); }
+        .badge-major { background: #c94a4a; color: white; }
+        .badge-time { background: rgba(255,255,255,0.2); color: white; }
+        .activity-body { padding: 1.5rem; }
+        .activity-purpose { background: var(--cream); padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.95rem; }
+        .instructions-list { list-style: none; padding: 0; margin: 1.25rem 0; counter-reset: step; }
+        .instructions-list li { counter-increment: step; padding: 0.75rem 0 0.75rem 3rem; position: relative; border-bottom: 1px solid var(--border-light); }
+        .instructions-list li:last-child { border-bottom: none; }
+        .instructions-list li::before { content: counter(step); position: absolute; left: 0; top: 0.75rem; width: 26px; height: 26px; background: linear-gradient(135deg, var(--deep-purple), var(--royal-purple)); color: white; border-radius: 50%; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+        .resources-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.25rem 0; }
+        .resource-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: white; border: 2px solid var(--deep-purple); color: var(--deep-purple); border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s ease; }
+        .resource-btn:hover { background: var(--deep-purple); color: white; }
+        .resource-btn.primary { background: var(--deep-purple); color: white; }
+        .resource-btn.primary:hover { background: var(--royal-purple); }
+        .submission-box { background: linear-gradient(135deg, #e8f4ea 0%, #d8edd8 100%); border: 1px solid #a8d5a8; border-radius: 10px; padding: 1.5rem; margin-top: 1.5rem; }
+        .submission-box h4 { color: var(--success-green); margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .file-requirements { background: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .file-requirements ul { margin: 0.5rem 0 0 0; padding-left: 1.25rem; }
+        .file-requirements li { margin-bottom: 0.25rem; font-size: 0.95rem; }
+        .submit-note { font-size: 0.95rem; color: var(--text-muted); font-style: italic; }
+        .discussion-card { background: linear-gradient(135deg, #e8eef4 0%, #dde6ed 100%); border: 1px solid #a8c5d5; border-radius: 12px; padding: 1.5rem; margin-top: 2rem; }
+        .discussion-card h3 { color: var(--info-blue); margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .discussion-prompt { background: white; padding: 1.25rem; border-radius: 8px; margin: 1rem 0; }
+        .grading-info { background: white; padding: 1rem 1.25rem; border-radius: 8px; margin-top: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .points-badge { background: var(--gold); color: var(--deep-purple); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 1.1rem; }
+        footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 768px) { header { padding: 2rem 1.25rem 1.5rem; } main { padding: 1.5rem 1rem 3rem; } section { padding: 1.5rem; } .design-grid { grid-template-columns: 1fr; } .activity-header { flex-direction: column; align-items: flex-start; } }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <div class="header-content">
+            <span class="week-badge">Week 4</span>
+            <h1 class="module-title">Research Design & Positionality</h1>
+            <p class="module-subtitle">Designing Critical Phenomenological Research</p>
+            <p class="epigraph">"There is no view from nowhere... all knowledge is situated knowledge."</p>
+            <p class="epigraph-source">— Donna Haraway, "Situated Knowledges"</p>
+        </div>
+    </header>
+    <nav class="module-nav" aria-label="Module navigation">
+        <div class="nav-container">
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#positionality" class="nav-link">Positionality</a>
+            <a href="#design" class="nav-link">Research Design</a>
+            <a href="#activities" class="nav-link">Activities</a>
+        </div>
+    </nav>
+    <main id="main-content">
+        <div class="note-box">
+            <div class="note-title">📝 Important Note for Students</div>
+            <p>You may write directly into interactive elements within this course module for your own learning. However, <strong>you must copy your work and submit all documents via Blackboard</strong> for grading.</p>
+        </div>
+        <section id="overview" aria-labelledby="overview-heading">
+            <h2 id="overview-heading"><span class="icon">📚</span> Overview</h2>
+            <p>This week marks the transition from theoretical foundations to research design. You will construct the methodological architecture for your critical phenomenological study—starting with positionality.</p>
+            <p>In critical phenomenology, the researcher is never neutral. Your social location, experiences, and relationships to power shape what you see, who trusts you, and how you interpret findings.</p>
+            <div class="critical-box">
+                <div class="critical-title">🔮 Critical Enhancement</div>
+                <p>Every methodological choice—who you study, how you recruit, what questions you ask—is shaped by and shapes power relations. Your task is to design research that explicitly names power and works toward justice.</p>
+            </div>
+            <h3>This Week's Learning Objectives</h3>
+            <ul>
+                <li>Articulate your positionality and its implications for your study</li>
+                <li>Identify how your social location shapes access, perception, and interpretation</li>
+                <li>Design a critical phenomenological study with explicit attention to power</li>
+                <li>Develop research questions that name power explicitly</li>
+            </ul>
+            <h3>Required Readings</h3>
+            <div class="reading-item">
+                <div class="reading-title">Sex and Gender</div>
+                <div class="reading-source">50 Concepts for a Critical Phenomenology</div>
+                <div class="reading-pages">Pages 311-317</div>
+                <div class="reading-focus">📌 Focus on: How gender structures experience and research</div>
+            </div>
+            <div class="reading-item">
+                <div class="reading-title">Phenomenology</div>
+                <div class="reading-source">50 Concepts for a Critical Phenomenology</div>
+                <div class="reading-pages">Pages 261-266</div>
+            </div>
+            <div class="reading-item">
+                <div class="reading-title">Orientation</div>
+                <div class="reading-source">50 Concepts for a Critical Phenomenology</div>
+                <div class="reading-pages">Pages 249-255</div>
+            </div>
+        </section>
+        <section id="positionality" aria-labelledby="positionality-heading">
+            <h2 id="positionality-heading"><span class="icon">🪞</span> Understanding Positionality</h2>
+            <p>Positionality refers to how your identity and social location shape your perspective, access, and interpretations.</p>
+            <h3>Layers of Positionality</h3>
+            <div class="positionality-visual">
+                <div class="layer-container">
+                    <div class="layer layer-1">Social Identities (race, gender, class, ability)</div>
+                    <div class="layer layer-2">Professional Position (role, institution, authority)</div>
+                    <div class="layer layer-3">Relationship to Phenomenon (insider/outsider)</div>
+                    <div class="layer layer-4">Theoretical Orientation (assumptions, values)</div>
+                </div>
+            </div>
+            <h3>Why Positionality Matters</h3>
+            <div class="design-grid">
+                <div class="design-card">
+                    <h4>👁️ What You Can See</h4>
+                    <p>Your position shapes what phenomena are visible to you.</p>
+                    <div class="questions">What might your position make visible? What might it obscure?</div>
+                </div>
+                <div class="design-card">
+                    <h4>🤝 Who Will Trust You</h4>
+                    <p>Participants' willingness to share depends on how they perceive you.</p>
+                    <div class="questions">How might participants see you? What barriers exist?</div>
+                </div>
+                <div class="design-card">
+                    <h4>🔍 How You Interpret</h4>
+                    <p>Your frameworks shape how you make meaning of data.</p>
+                    <div class="questions">What interpretive lenses do you bring?</div>
+                </div>
+                <div class="design-card">
+                    <h4>⚡ Power Relations</h4>
+                    <p>Your position carries power that affects the research relationship.</p>
+                    <div class="questions">What power do you hold? How might you mitigate harm?</div>
+                </div>
+            </div>
+        </section>
+        <section id="design" aria-labelledby="design-heading">
+            <h2 id="design-heading"><span class="icon">📐</span> Research Design Elements</h2>
+            <p>Critical phenomenological research design requires attention to both phenomenological rigor and critical consciousness.</p>
+            <div class="design-grid">
+                <div class="design-card">
+                    <h4>🎯 Phenomenon</h4>
+                    <p>What lived experience are you studying? Whose experience?</p>
+                </div>
+                <div class="design-card">
+                    <h4>❓ Research Questions</h4>
+                    <p>Questions should open up experience AND name power.</p>
+                </div>
+                <div class="design-card">
+                    <h4>👥 Participants</h4>
+                    <p>Whose experience will you center? How will you recruit?</p>
+                </div>
+                <div class="design-card">
+                    <h4>📝 Data Collection</h4>
+                    <p>How will you gather rich descriptions? Create safety?</p>
+                </div>
+            </div>
+        </section>
+        <section id="activities" aria-labelledby="activities-heading">
+            <h2 id="activities-heading"><span class="icon">✏️</span> This Week's Activities</h2>
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 1: Weekly Reflection (500-750 words)</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-required">Required</span>
+                        <span class="badge badge-time">⏱️ 45-60 min</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">Reflect on positionality and power in research design.</div>
+                    <div class="resources-row">
+                        <a href="Week4_Reflection_Template.docx" class="resource-btn primary" download>📄 Download Template</a>
+                    </div>
+                    <div class="submission-box">
+                        <h4>📤 Submit Activity 1</h4>
+                        <div class="file-requirements">
+                            <ul><li>Format: .docx</li><li>Naming: YourLastName_Week4_Reflection.docx</li></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 2: Positionality Statement (750-1000 words)</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-major">Major Assignment</span>
+                        <span class="badge badge-time">⏱️ 2-3 hours</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">Write a detailed positionality statement for your study.</div>
+                    <ol class="instructions-list">
+                        <li><strong>Social identities</strong> — Race, gender, class relative to participants</li>
+                        <li><strong>Professional position</strong> — Your role as educational leader</li>
+                        <li><strong>Experience with phenomenon</strong> — Personal experience</li>
+                        <li><strong>Insider/outsider dynamics</strong> — Where are you each?</li>
+                        <li><strong>Theoretical commitments</strong> — Values and frameworks</li>
+                        <li><strong>Blind spots and strategies</strong> — Remaining reflexive</li>
+                    </ol>
+                    <div class="resources-row">
+                        <a href="Week4_Positionality_Statement_Template.docx" class="resource-btn primary" download>📄 Download Template</a>
+                    </div>
+                    <div class="submission-box">
+                        <h4>📤 Submit Activity 2</h4>
+                        <div class="file-requirements">
+                            <ul><li>Format: .docx</li><li>Naming: YourLastName_Week4_Positionality.docx</li><li>Length: 750-1000 words</li></ul>
+                        </div>
+                        <p class="submit-note">This builds toward your Final Synthesis Paper.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 3: Research Design with Critical Framework</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-major">Major Assignment</span>
+                        <span class="badge badge-time">⏱️ 2-3 hours</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">Draft your methodological framework.</div>
+                    <ol class="instructions-list">
+                        <li><strong>Phenomenon</strong> — What lived experience? What makes it critical?</li>
+                        <li><strong>Research questions</strong> — 1-2 questions naming power explicitly</li>
+                        <li><strong>Participants</strong> — Who? Why? Ethical recruitment?</li>
+                        <li><strong>Sampling rationale</strong> — Power dynamics in access?</li>
+                        <li><strong>Data collection</strong> — Methods? Creating safety?</li>
+                        <li><strong>Ethical considerations</strong> — Risks? Protections?</li>
+                    </ol>
+                    <div class="resources-row">
+                        <a href="Week4_Research_Design_Template.docx" class="resource-btn primary" download>📄 Download Template</a>
+                    </div>
+                    <div class="submission-box">
+                        <h4>📤 Submit Activity 3</h4>
+                        <div class="file-requirements">
+                            <ul><li>Format: .docx</li><li>Naming: YourLastName_Week4_ResearchDesign.docx</li></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="discussion-card">
+                <h3>💬 Discussion: Positionality & Power</h3>
+                <div class="discussion-prompt">
+                    <p><strong>Prompt (300-400 words):</strong></p>
+                    <ol>
+                        <li>What aspect of your positionality will most significantly shape your research?</li>
+                        <li>What blind spots has reflecting on positionality revealed?</li>
+                        <li>What strategies will you use to remain reflexive?</li>
+                    </ol>
+                    <p><strong>Peer Responses:</strong> Respond to TWO colleagues.</p>
+                </div>
+                <div class="grading-info">
+                    <div><strong>💯 Grading:</strong> 25 points</div>
+                    <span class="points-badge">25 pts</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>EDL 599: Critical Phenomenology · Week 4: Research Design & Positionality</p>
+        <p>Spring 2026 · Dr. M. Boudreaux · Southern Connecticut State University</p>
+    </footer>
+    <script>
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + entry.target.id) link.classList.add('active');
+                    });
+                }
+            });
+        }, { rootMargin: '-20% 0px -80% 0px' });
+        sections.forEach(section => observer.observe(section));
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                const navHeight = document.querySelector('.module-nav').offsetHeight;
+                window.scrollTo({ top: target.offsetTop - navHeight - 20, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
